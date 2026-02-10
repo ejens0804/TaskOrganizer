@@ -5,7 +5,8 @@
 
 using namespace std;
 
-class Task {
+class Task
+{
 private:
     string description;
     bool completed;
@@ -22,25 +23,31 @@ public:
 
     // Setters
     void setCompleted(bool status) { completed = status; }
-    void setPriority(int prio) {
-        if (prio >= 1 && prio <= 3) {
+    void setPriority(int prio)
+    {
+        if (prio >= 1 && prio <= 3)
+        {
             priority = prio;
         }
     }
 
     // Display task information
-    void display() const {
+    void display() const
+    {
         string status = completed ? "[X]" : "[ ]";
         string prioStr;
 
         // Conditional for setting priority
-        if (priority == 1) {
+        if (priority == 1)
+        {
             prioStr = "HIGH";
         }
-        else if (priority == 2) {
+        else if (priority == 2)
+        {
             prioStr = "MED";
         }
-        else {
+        else
+        {
             prioStr = "LOW";
         }
 
@@ -48,22 +55,26 @@ public:
     }
 };
 
-class ToDoList {
+class ToDoList
+{
 private:
     vector<Task> tasks; // STL vector data structure
 
 public:
     // Add a new task
-    void addTask(const string& description, int priority = 2) {
+    void addTask(const string &description, int priority = 2)
+    {
         Task newTask(description, priority);
         tasks.push_back(newTask);
         cout << "\nTask added successfully!" << endl;
     }
 
     // Remove a task by index
-    bool removeTask(int index) {
+    bool removeTask(int index)
+    {
         // Check valid index
-        if (index >= 0 && index < tasks.size()) {
+        if (index >= 0 && index < tasks.size())
+        {
             tasks.erase(tasks.begin() + index);
             cout << "\nTask removed successfully!" << endl;
             return true;
@@ -73,8 +84,10 @@ public:
     }
 
     // Mark task as complete
-    bool toggleComplete(int index) {
-        if (index >= 0 && index < tasks.size()) {
+    bool toggleComplete(int index)
+    {
+        if (index >= 0 && index < tasks.size())
+        {
             tasks[index].setCompleted(!tasks[index].isCompleted());
             cout << "\nTask status updated!" << endl;
             return true;
@@ -84,15 +97,18 @@ public:
     }
 
     // Display all tasks using a loop
-    void displayTasks() const {
-        if (tasks.empty()) {
+    void displayTasks() const
+    {
+        if (tasks.empty())
+        {
             cout << "\nNo tasks in the list!" << endl;
             return;
         }
 
         cout << "\n========== TO-DO LIST ==========" << endl;
         // Loop through all tasks
-        for (size_t i = 0; i < tasks.size(); i++) {
+        for (size_t i = 0; i < tasks.size(); i++)
+        {
             cout << i + 1 << ". ";
             tasks[i].display();
         }
@@ -100,18 +116,22 @@ public:
     }
 
     // Get number of tasks
-    int getTaskCount() const {
+    int getTaskCount() const
+    {
         return tasks.size();
     }
 
     // Display statistics
-    void displayStats() const {
+    void displayStats() const
+    {
         int total = tasks.size();
         int completed = 0;
 
         // Loop to count completed tasks
-        for (const Task& task : tasks) {
-            if (task.isCompleted()) {
+        for (const Task &task : tasks)
+        {
+            if (task.isCompleted())
+            {
                 completed++;
             }
         }
@@ -123,11 +143,13 @@ public:
     }
 };
 
-class ToDoApp {
+class ToDoApp
+{
 private:
     ToDoList todoList;
 
-    void displayMenu() const {
+    void displayMenu() const
+    {
         cout << "\n===== TO-DO LIST MANAGER =====" << endl;
         cout << "1. Add Task" << endl;
         cout << "2. View Tasks" << endl;
@@ -139,15 +161,18 @@ private:
         cout << "Enter your choice: ";
     }
 
-    void clearInputBuffer() {
+    void clearInputBuffer()
+    {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 
     // Error handling for input
-    int getValidInteger() {
+    int getValidInteger()
+    {
         int value;
-        while (!(cin >> value)) {
+        while (!(cin >> value))
+        {
             cout << "Invalid input! Please enter a number: ";
             clearInputBuffer();
         }
@@ -155,14 +180,16 @@ private:
     }
 
     // Add a task
-    void handleAddTask() {
+    void handleAddTask()
+    {
         clearInputBuffer();
         string description;
         cout << "\nEnter task description: ";
         getline(cin, description);
 
         // Check if description is empty
-        if (description.empty()) {
+        if (description.empty())
+        {
             cout << "Task description cannot be empty!" << endl;
             return;
         }
@@ -174,11 +201,13 @@ private:
     }
 
     // Mark task complete
-    void handleToggleComplete() {
+    void handleToggleComplete()
+    {
         todoList.displayTasks();
 
         // Check if list is empty
-        if (todoList.getTaskCount() == 0) {
+        if (todoList.getTaskCount() == 0)
+        {
             return;
         }
 
@@ -188,10 +217,12 @@ private:
     }
 
     // Remove a task
-    void handleRemoveTask() {
+    void handleRemoveTask()
+    {
         todoList.displayTasks();
 
-        if (todoList.getTaskCount() == 0) {
+        if (todoList.getTaskCount() == 0)
+        {
             return;
         }
 
@@ -202,18 +233,21 @@ private:
 
 public:
     // Main application loop
-    void run() {
+    void run()
+    {
         bool running = true;
 
         cout << "Welcome to To-Do List Manager!" << endl;
 
         // Main loop
-        while (running) {
+        while (running)
+        {
             displayMenu();
             int choice = getValidInteger();
 
             // Conditional switch for menu choices
-            switch (choice) {
+            switch (choice)
+            {
             case 1:
                 handleAddTask();
                 break;
@@ -241,7 +275,8 @@ public:
 };
 
 // Main function
-int main() {
+int main()
+{
     ToDoApp app;
     app.run();
     return 0;
